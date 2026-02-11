@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* BookMyShow Clone Design System - Entertainment Dark Theme */
+
+@layer base {
+  :root {
+    --background: 240 10% 6%;
+    --foreground: 0 0% 98%;
+
+    --card: 240 10% 10%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 240 10% 10%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 0 84% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 10% 16%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 240 10% 20%;
+    --muted-foreground: 240 5% 65%;
+
+    --accent: 45 93% 58%;
+    --accent-foreground: 240 10% 6%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 10% 20%;
+    --input: 240 10% 20%;
+    --ring: 0 84% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens for BookMyShow */
+    --gold: 45 93% 58%;
+    --gold-foreground: 240 10% 6%;
+    --crimson: 0 84% 50%;
+    --crimson-dark: 0 84% 40%;
+    --surface-elevated: 240 10% 12%;
+    --gradient-hero: linear-gradient(180deg, hsl(240 10% 6% / 0) 0%, hsl(240 10% 6% / 0.8) 50%, hsl(240 10% 6%) 100%);
+    --gradient-card: linear-gradient(180deg, transparent 0%, hsl(240 10% 6% / 0.9) 100%);
+    --shadow-glow: 0 0 40px hsl(0 84% 50% / 0.3);
+  }
+
+  .dark {
+    --background: 240 10% 6%;
+    --foreground: 0 0% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Poppins', sans-serif;
+  }
+}
+
+@layer components {
+  .movie-card {
+    @apply relative overflow-hidden rounded-xl bg-card transition-all duration-300;
+  }
+
+  .movie-card:hover {
+    @apply scale-105 shadow-2xl;
+    box-shadow: var(--shadow-glow);
+  }
+
+  .movie-card-overlay {
+    background: var(--gradient-card);
+  }
+
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+
+  .rating-badge {
+    @apply inline-flex items-center gap-1 rounded-md bg-accent px-2 py-0.5 text-xs font-semibold text-accent-foreground;
+  }
+
+  .genre-tag {
+    @apply inline-block rounded-full bg-secondary px-3 py-1 text-xs font-medium text-muted-foreground;
+  }
+
+  .nav-link {
+    @apply relative text-muted-foreground transition-colors hover:text-foreground;
+  }
+
+  .nav-link::after {
+    @apply absolute -bottom-1 left-0 h-0.5 w-0 bg-primary transition-all duration-300 content-[''];
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-200;
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 0 20px hsl(0 84% 50% / 0.5);
+  }
+
+  .section-title {
+    @apply text-2xl font-bold text-foreground md:text-3xl;
+  }
+
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(240 10% 10%) 0%,
+      hsl(240 10% 20%) 50%,
+      hsl(240 10% 10%) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(0 84% 60%) 0%, hsl(45 93% 58%) 100%);
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
